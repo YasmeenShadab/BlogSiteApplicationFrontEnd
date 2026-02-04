@@ -1,0 +1,60 @@
+<div class="modal-backdrop">
+  <div class="modal">
+
+    <h2>Add New Blog</h2>
+
+    <form #blogForm="ngForm" (ngSubmit)="addBlog(blogForm)">
+
+      <div class="row">
+        <div class="field">
+          <input
+            type="text"
+            placeholder="Blog Name"
+            name="blogName"
+            [(ngModel)]="blog.blogName"
+            required
+            minlength="20"
+          />
+        </div>
+
+        <div class="field">
+          <input
+            type="text"
+            placeholder="Category"
+            name="category"
+            [(ngModel)]="blog.category"
+            required
+            minlength="20"
+          />
+        </div>
+      </div>
+
+      <div class="field">
+        <textarea
+          placeholder="Article"
+          name="article"
+          [(ngModel)]="blog.article"
+          required
+          minlength="1000"
+        ></textarea>
+      </div>
+
+      <div class="field">
+        <input
+          type="text"
+          placeholder="Author Name"
+          name="authorName"
+          [(ngModel)]="blog.authorName"
+          required
+        />
+      </div>
+
+      <div class="button-group">
+        <button type="submit" [disabled]="blogForm.invalid">Save</button>
+        <button type="button" class="cancel" (click)="closePopup()">Cancel</button>
+      </div>
+
+    </form>
+
+  </div>
+</div>

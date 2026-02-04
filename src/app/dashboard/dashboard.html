@@ -1,0 +1,101 @@
+<div class="navbar">
+  <div class="logo">BlogSite</div>
+
+  <div class="nav-buttons">
+    <button class="btn login" (click)="loadBlogs()">My Blogs</button>
+
+    <!-- Logout -->
+    <button class="btn register" (click)="logout()">
+      Logout
+    </button>
+  </div>
+</div>
+
+<div class="dashboard-container">
+
+  <!-- Header Section -->
+  <div class="dashboard-header">
+    <div>
+      <h2>My Blogs</h2>
+      <p>Manage and view your published articles</p>
+    </div>
+
+    <!-- NEW: Category Filter -->
+    <div style="display:flex; gap:10px; align-items:center;">
+
+      <select [(ngModel)]="selectedCategory" (change)="loadBlogsByCategory()"
+        style="padding:6px 10px; border-radius:6px;">
+        <option value="">All Categories</option>
+        <option value="Modern Web Development Trends">Modern Web Development Trends</option>
+        <option value="Health and Fitness Lifestyle">Health and Fitness Lifestyle</option>
+        <option value="Artificial Intelligence Innovations">Artificial Intelligence Innovations</option>
+        <option value="Personal Finance and Investing">Personal Finance and Investing</option>
+        <option value="Travel and Cultural Experiences">Travel and Cultural Experiences</option>
+      </select>
+      <!-- NEW: Date Filters -->
+      <input type="date" [(ngModel)]="startDate" style="padding:6px; border-radius:6px;" />
+
+      <input type="date" [(ngModel)]="endDate" style="padding:6px; border-radius:6px;" />
+
+      <button (click)="loadBlogsByDate()" style="padding:6px 12px; border-radius:6px;">
+        Filter
+      </button>
+      <button class="create-btn" (click)="onCreateBlog()">
+        + Create New Blog
+      </button>
+
+    </div>
+  </div>
+
+
+  <!-- If Blogs Exist -->
+  <div *ngIf="blogs.length > 0; else noBlogs" class="blog-list">
+
+    <div class="blog-card" *ngFor="let blog of blogs">
+
+      <h4>{{ blog.blogName }}</h4>
+      <p><strong>ID:</strong> {{ blog.id }}</p>
+      <p><strong>Category:</strong> {{ blog.category }}</p>
+      <p><strong>Article:</strong> {{ blog.article }}</p>
+      <p><strong>Author:</strong> {{ blog.authorName }}</p>
+      <p><strong>Created:</strong> {{ blog.createdAt | date:'medium' }}</p>
+
+      <div class="action-buttons">
+        <button class="edit-btn" (click)="editBlog(blog)">
+          Update
+        </button>
+
+        <button class="delete-btn" (click)="deleteBlog(blog.blogName)">
+          Delete
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- If No Blogs -->
+  <ng-template #noBlogs>
+    <div *ngIf="blogs.length===0" class="no-blogs">
+
+      <img
+        src="https://img.icons8.com/external-flaticons-lineal-color-flat-icons/1200/external-notebook-press-and-media-flaticons-lineal-color-flat-icons.jpg"
+        alt="No Blogs" width="120">
+
+      <h3>No Blogs Yet</h3>
+      <p>Start sharing your thoughts and ideas with the world!</p>
+
+      <button class="primary-btn" (click)="onCreateBlog()">
+        Create Your First Blog
+      </button>
+    </div>
+  </ng-template>
+
+</div>
+
+<!-- ADD BLOG -->
+<app-add-blog *ngIf="showPopup" (close)="closePopup()" (blogAdded)="loadBlogs()">
+</app-add-blog>
+
+<!-- UPDATE BLOG -->
+<app-update-blog *ngIf="showEditPopup" [blogData]="selectedBlog" (close)="closePopup()" (blogUpdated)="loadBlogs()">
+</app-update-blog>

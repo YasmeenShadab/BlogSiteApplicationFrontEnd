@@ -1,0 +1,107 @@
+<div class="modal-backdrop">
+  <div class="modal">
+
+    <h2>Update Blog</h2>
+
+    <form #updateForm="ngForm" (ngSubmit)="updateBlog(updateForm)">
+
+      <!-- BLOG ID -->
+      <div class="field">
+        <label>Blog ID</label>
+        <input type="text"
+               [value]="blogId"
+               readonly
+               class="readonly-input">
+      </div>
+
+      <!-- BLOG NAME -->
+      <div class="field">
+        <input
+          type="text"
+          placeholder="Blog Name"
+          name="blogName"
+          [(ngModel)]="blog.blogName"
+          #blogNameRef="ngModel"
+          required
+          minlength="20"
+        />
+        <div class="error" *ngIf="blogNameRef.touched && blogNameRef.invalid">
+          <div *ngIf="blogNameRef.errors?.['required']">
+            Blog Name is mandatory
+          </div>
+          <div *ngIf="blogNameRef.errors?.['minlength']">
+            Minimum 20 characters required
+          </div>
+        </div>
+      </div>
+
+      <!-- CATEGORY -->
+      <div class="field">
+        <input
+          type="text"
+          placeholder="Category"
+          name="category"
+          [(ngModel)]="blog.category"
+          #categoryRef="ngModel"
+          required
+          minlength="20"
+        />
+        <div class="error" *ngIf="categoryRef.touched && categoryRef.invalid">
+          <div *ngIf="categoryRef.errors?.['required']">
+            Category is mandatory
+          </div>
+          <div *ngIf="categoryRef.errors?.['minlength']">
+            Minimum 20 characters required
+          </div>
+        </div>
+      </div>
+
+      <!-- ARTICLE -->
+      <div class="field">
+        <textarea
+          placeholder="Article"
+          name="article"
+          [(ngModel)]="blog.article"
+          #articleRef="ngModel"
+          required
+          minlength="1000"
+        ></textarea>
+        <div class="error" *ngIf="articleRef.touched && articleRef.invalid">
+          <div *ngIf="articleRef.errors?.['required']">
+            Article is mandatory
+          </div>
+          <div *ngIf="articleRef.errors?.['minlength']">
+            Article must be minimum 1000 characters
+          </div>
+        </div>
+      </div>
+
+      <!-- AUTHOR -->
+      <div class="field">
+        <input
+          type="text"
+          placeholder="Author Name"
+          name="authorName"
+          [(ngModel)]="blog.authorName"
+          #authorRef="ngModel"
+          required
+        />
+        <div class="error" *ngIf="authorRef.touched && authorRef.invalid">
+          Author Name is mandatory
+        </div>
+      </div>
+
+      <!-- BUTTONS -->
+      <div class="button-group">
+        <button type="submit"
+                [disabled]="updateForm.invalid">
+          Update
+        </button>
+        <button type="button" class="cancel" (click)="closePopup()">
+          Cancel
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>
